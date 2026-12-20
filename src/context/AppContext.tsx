@@ -75,24 +75,13 @@ const EXCHANGE_RATES: Record<Currency, { rate: number; symbol: string }> = {
 const CART_STORAGE_KEY = 'nuzul-cart-v2';
 const CURRENCY_STORAGE_KEY = 'nuzul-currency';
 
+// The site is light-only by design. Dark Deep Slate is used for specific bands
+// (hero, footer), not as a global theme. The theme API stays for compatibility.
 function getInitialThemeMode(): ThemeMode {
-  if (typeof window === 'undefined') return 'system';
-  try {
-    const saved = localStorage.getItem('nuzul-theme');
-    if (saved === 'light' || saved === 'dark' || saved === 'system') {
-      return saved;
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return 'system';
+  return 'light';
 }
 
-function resolveTheme(mode: ThemeMode): ResolvedTheme {
-  if (mode === 'light' || mode === 'dark') return mode;
-  if (typeof window !== 'undefined' && window.matchMedia) {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
+function resolveTheme(_mode: ThemeMode): ResolvedTheme {
   return 'light';
 }
 
@@ -212,21 +201,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     applyTheme(themeMode);
 
     try {
-      localStorage.setItem('nuzul-theme', themeMode);
+      localStorage.removeItem('nuzul-theme');
     } catch {
       // ignore storage errors
     }
-
-    if (themeMode === 'system' && typeof window !== 'undefined' && window.matchMedia) {
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const listener = () => applyTheme('system');
-      mediaQuery.addEventListener('change', listener);
-      return () => mediaQuery.removeEventListener('change', listener);
-    }
   }, [themeMode]);
 
-  const setThemeMode = (mode: ThemeMode) => {
-    setThemeModeState(mode);
+  const setThemeMode = (_mode: ThemeMode) => {
+    setThemeModeState('light');
   };
 
   const formatPrice = (priceInEGP: number): string => {

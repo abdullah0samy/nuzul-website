@@ -3,16 +3,12 @@ import { BrowserRouter, Routes, Route, useLocation, useParams, Link } from 'reac
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-// Home Page Sections
-import { HeroNetworkCanvas } from './components/hero/HeroNetworkCanvas';
+// Home Page Sections (7 sections: header + 5 content blocks + contact/footer)
 import { HeroSection } from './components/hero/HeroSection';
+import { HomePlans } from './components/home/HomePlans';
 import { HomeServicePillars } from './components/home/HomeServicePillars';
-import { HomeArchitectureDiagram } from './components/home/HomeArchitectureDiagram';
 import { HomeFeaturedCaseStudy } from './components/home/HomeFeaturedCaseStudy';
 import { HomeHowWeWork } from './components/home/HomeHowWeWork';
-import { HomeHostingTeaser } from './components/home/HomeHostingTeaser';
-import { HomeTestimonials } from './components/home/HomeTestimonials';
-import { HomeFAQ } from './components/home/HomeFAQ';
 import { HomeFinalCTA } from './components/home/HomeFinalCTA';
 
 // Inner Pages Sections
@@ -74,7 +70,7 @@ const PageMeta: React.FC<{ titleAr: string; titleEn: string }> = ({ titleAr, tit
   useEffect(() => {
     document.title =
       lang === 'ar'
-        ? `${titleAr} | نزول تك`
+        ? `${titleAr} | نُزُل تِك`
         : `${titleEn} | Nuzul Tech`;
 
     const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
@@ -111,7 +107,7 @@ const NotFoundPage: React.FC = () => {
 
   const recoveryLinks = [
     { to: '/', labelAr: 'الصفحة الرئيسية', labelEn: 'Home Page' },
-    { to: '/about', labelAr: 'عن نزول تك', labelEn: 'About Us' },
+    { to: '/about', labelAr: 'عن نُزُل تِك', labelEn: 'About Us' },
     { to: '/services', labelAr: 'الخدمات', labelEn: 'Services' },
     { to: '/hosting', labelAr: 'السيرفرات والاستضافة', labelEn: 'Servers & Hosting' },
     { to: '/pricing', labelAr: 'الأسعار والباقات', labelEn: 'Pricing Plans' },
@@ -139,19 +135,19 @@ const NotFoundPage: React.FC = () => {
 
             <h1 className="text-3xl md:text-4xl font-bold text-main">
               {lang === 'ar'
-                ? 'الصفحة اللي بتدور عليها مش موجودة أو رابطها اتغير'
+                ? 'الصفحة المطلوبة غير موجودة أو تم نقلها'
                 : 'The page you are looking for does not exist or has moved'}
             </h1>
 
             <p className="text-muted text-base leading-relaxed max-w-xl mx-auto">
               {lang === 'ar'
-                ? 'تقدر ترجع للصفحة الرئيسية أو تدخل مباشرة على أي قسم من أقسام نزول تك من الروابط دي:'
+                ? 'يمكنك العودة إلى الصفحة الرئيسية أو الانتقال مباشرة إلى أحد الأقسام التالية:'
                 : 'Return to the home page or jump straight to any section of Nuzul Tech below:'}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               <Link to="/" className="btn-primary px-6 py-3 text-sm">
-                <span>{lang === 'ar' ? 'الرجوع للرئيسية' : 'Back to Home'}</span>
+                <span>{lang === 'ar' ? 'العودة إلى الرئيسية' : 'Back to Home'}</span>
                 <ArrowIcon className="w-4 h-4" />
               </Link>
               <Link to="/contact" className="btn-secondary px-6 py-3 text-sm">
@@ -161,7 +157,7 @@ const NotFoundPage: React.FC = () => {
 
             <div className="pt-8 border-t border-token">
               <h2 className="text-xs font-bold text-muted mb-4">
-                {lang === 'ar' ? 'روابط الوصول السريع:' : 'Quick Recovery Links:'}
+                {lang === 'ar' ? 'روابط سريعة' : 'Quick links'}
               </h2>
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 {recoveryLinks.map((item) => (
@@ -182,27 +178,22 @@ const NotFoundPage: React.FC = () => {
   );
 };
 
-/* 1. HOME PAGE (Strict 8-section order) */
+/* 1. HOME PAGE (7 focused sections) */
 const HomePage: React.FC = () => (
   <>
     <PageMeta
-      titleAr="سيرفرات Cloud VPS وشبكات وأمن سيبراني للشركات في مصر"
-      titleEn="Cloud VPS, Enterprise Networks & Cybersecurity in Egypt"
+      titleAr="استضافة سحابية وبنية تحتية للشركات"
+      titleEn="Cloud Hosting & Enterprise Infrastructure"
     />
     <RouteErrorBoundary sectionName="HomeHero" variant="section">
       <HeroSection />
     </RouteErrorBoundary>
-    <HomeServicePillars />
-    <RouteErrorBoundary sectionName="HomeArchitectureDiagram" variant="section">
-      <HomeArchitectureDiagram />
+    <RouteErrorBoundary sectionName="HomePlans" variant="section">
+      <HomePlans />
     </RouteErrorBoundary>
+    <HomeServicePillars />
     <HomeFeaturedCaseStudy />
     <HomeHowWeWork />
-    <RouteErrorBoundary sectionName="HomeHostingTeaser" variant="section">
-      <HomeHostingTeaser />
-    </RouteErrorBoundary>
-    <HomeTestimonials />
-    <HomeFAQ />
     <HomeFinalCTA />
   </>
 );
@@ -275,7 +266,7 @@ const AboutPage: React.FC = () => {
   return (
     <>
       <PageMeta
-        titleAr="عن نزول تك — طريقة شغلنا وعقود الـ SLA"
+        titleAr="عن نُزُل تِك — الحوكمة وعقود الـ SLA"
         titleEn="About Nuzul Tech — How We Work & SLA"
       />
       <section className="bg-surface-band border-b border-token py-14">
@@ -287,7 +278,7 @@ const AboutPage: React.FC = () => {
           </div>
           <h1 className="text-3xl md:text-5xl font-bold text-main mb-4">
             {lang === 'ar'
-              ? 'نزول تك: فريق IT مسؤول عن شبكتك وسيرفراتك'
+              ? 'نُزُل تِك: فريق هندسي مسؤول عن شبكتك وسيرفراتك'
               : 'Nuzul Tech: One Accountable Infrastructure Team'}
           </h1>
           <p className="text-muted text-base md:text-lg max-w-3xl leading-relaxed">
@@ -813,7 +804,7 @@ const BlogPage: React.FC = () => {
           </h1>
           <p className="text-muted text-base md:text-lg max-w-2xl leading-relaxed">
             {lang === 'ar'
-              ? 'شروحات وحلول عملية في الشبكات، السيرفرات، الـ Cloud VPS، والأمن السيبراني من واقع الشغل اليومي لفريق نزول تك.'
+              ? 'شروحات وحلول عملية في الشبكات، السيرفرات، الـ Cloud VPS، والأمن السيبراني من واقع الخبرة الهندسية لفريق نُزُل تِك.'
               : 'Practical articles on networking, cybersecurity, and Cloud VPS operations written by Nuzul Tech engineers.'}
           </p>
         </div>
@@ -1019,9 +1010,7 @@ export function App() {
     <AppProvider>
       <BrowserRouter>
         <ScrollToTop />
-        {/* Global Living Network Topology visible behind frosted glass UI across all pages */}
-        <HeroNetworkCanvas mode="global" />
-        <div className="relative z-10 min-h-screen flex flex-col bg-transparent text-main selection:bg-accent-soft selection:text-accent">
+        <div className="min-h-screen flex flex-col bg-page text-main selection:bg-accent-soft selection:text-main">
           <RouteErrorBoundary sectionName="Navbar" variant="section">
             <Navbar />
           </RouteErrorBoundary>

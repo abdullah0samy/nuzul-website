@@ -223,7 +223,7 @@ export const ContactConsultationSection: React.FC = () => {
                   </h2>
                   <p className="text-muted text-sm max-w-md mx-auto leading-relaxed">
                     {lang === 'ar'
-                      ? 'تفاصيل مشروعك وصلت لفريق نزول تك، وهنراجعها ونتواصل معاك خلال ساعات العمل الرسمية.'
+                      ? 'تفاصيل مشروعك وصلت لفريق نُزُل تِك، وهنراجعها ونتواصل معاك خلال ساعات العمل الرسمية.'
                       : 'Your project scope has been routed to Nuzul Tech’s engineering team for review during business hours.'}
                   </p>
 
@@ -667,7 +667,7 @@ export const ContactConsultationSection: React.FC = () => {
               testId="contact-hq-image-slot"
               photoVariant="office"
               aspectRatio="video"
-              descriptionAr="مقر فريق نزول تك الهندسي في القاهرة"
+              descriptionAr="مقر فريق نُزُل تِك الهندسي في القاهرة"
               descriptionEn="Nuzul Tech Cairo engineering office and meeting space"
               captionAr="المقر الرئيسي — القاهرة، مصر"
               captionEn="Cairo Headquarters — Engineering & Client Briefing Space"

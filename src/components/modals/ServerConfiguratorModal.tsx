@@ -14,7 +14,6 @@ import {
 const REGIONS = [
   { id: 'cai', code: 'EG-CAI', ar: 'القاهرة', en: 'Cairo', noteAr: 'أقل زمن استجابة داخل مصر', noteEn: 'Lowest latency in Egypt' },
   { id: 'fra', code: 'EU-FRA', ar: 'فرانكفورت', en: 'Frankfurt', noteAr: 'ربط أوروبي مباشر للنسخ البعيد', noteEn: 'Direct European connectivity' },
-  { id: 'ruh', code: 'SA-RUH', ar: 'الرياض', en: 'Riyadh', noteAr: 'مناسب لفروع الخليج', noteEn: 'Ideal for GCC branches' },
 ];
 
 const OS_BY_CATEGORY: Record<string, { id: string; label: string; extraMonthlyEGP: number }[]> = {
@@ -167,7 +166,7 @@ export const ServerConfiguratorModal: React.FC = () => {
     >
       <div
         onClick={closeServerConfigurator}
-        className="fixed inset-0 bg-overlay backdrop-blur-sm"
+        className="fixed inset-0 bg-overlay"
         aria-hidden="true"
       />
 

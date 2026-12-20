@@ -749,7 +749,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({ service })
             </h2>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
               {lang === 'ar'
-                ? 'تواصل مباشرة مع مهندسي نزول تك لمناقشة متطلباتك وتحديد التكلفة والجدول الزمني بوضوح.'
+                ? 'تواصل مباشرة مع مهندسي نُزُل تِك لمناقشة متطلباتك وتحديد التكلفة والجدول الزمني بوضوح.'
                 : 'Speak directly with Nuzul Tech engineers to scope your environment, timeline, and budget.'}
             </p>
           </div>

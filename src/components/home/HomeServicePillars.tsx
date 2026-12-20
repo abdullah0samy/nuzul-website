@@ -1,167 +1,166 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Server, Mail, Network, ShieldCheck, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { ScrollReveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 export const HomeServicePillars: React.FC = () => {
   const { lang } = useApp();
-  const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
+  const ar = lang === 'ar';
+  const ArrowIcon = ar ? ArrowLeft : ArrowRight;
 
   const pillars = [
     {
-      id: 'infrastructure',
-      titleAr: 'الشبكات والسيرفر رووم',
-      titleEn: 'Networks & Server Rooms',
-      descAr:
-        'تمديد كابلات Cat6A وفايبر، تجميع الراكات، توزيع Access Points، وربط الفروع عبر IPsec VPN.',
-      descEn:
-        'Cat6A and fiber cabling, rack buildouts, office Wi-Fi coverage, and site-to-site IPsec VPN.',
+      id: 'cloud',
+      icon: Server,
+      titleAr: 'سيرفرات Cloud VPS والاستضافة',
+      titleEn: 'Cloud VPS & Web Hosting',
+      descAr: 'سيرفرات KVM معزولة على أقراص NVMe.',
+      descEn: 'Isolated KVM virtual servers running on enterprise NVMe arrays.',
       itemsAr: [
-        'تجهيز السيرفر رووم وترتيب الكابلات (Racks & Patch Panels)',
-        'تركيب فايروول Fortinet وتقسيم الشبكة لـ VLANs',
-        'سنترال داخلي VoIP PBX لربط المكاتب والفروع',
+        'صلاحيات Root كاملة',
+        'نسخ يومية تلقائية وSnapshots',
+        'مراكز بيانات Tier-3+ في القاهرة وفرانكفورت',
       ],
       itemsEn: [
-        'Structured cabling, racks & patch panel termination',
-        'Fortinet firewall setup & 802.1Q VLAN isolation',
-        'Multi-branch VoIP PBX office telephony',
+        'Full root SSH access & dedicated resources',
+        'Automated daily backups & instant snapshots',
+        'Tier-3+ data centers in Cairo & Frankfurt',
       ],
-      href: '/services?cat=infrastructure',
+      href: '/hosting',
     },
     {
-      id: 'cloud',
-      titleAr: 'سيرفرات Cloud VPS والاستضافة',
-      titleEn: 'Cloud VPS & Hosting',
-      descAr:
-        'سيرفرات Cloud VPS بعزل KVM وهاردات NVMe، إيميلات شركات رسمية، ونقل قواعد البيانات بدون تعطيل الشغل.',
-      descEn:
-        'Dedicated KVM Cloud VPS on NVMe arrays, business email, and planned database migrations.',
+      id: 'email',
+      icon: Mail,
+      titleAr: 'البريد المؤسسي المُدار',
+      titleEn: 'Managed Business Email',
+      descAr: 'بريد رسمي على نطاق شركتك بإعدادات توثيق كاملة.',
+      descEn: 'Corporate email on your company domain with full authentication.',
       itemsAr: [
-        'سيرفرات Cloud VPS بـ Root Access كامل وفاتورة بالجنيه أو الدولار',
-        'إيميلات رسمية للشركة مضبوطة بـ SPF وDKIM وDMARC',
-        'Backup يومي أوتوماتيك وSnapshots خارج السيرفر الأساسي',
+        'سجلات SPF وDKIM وDMARC مُفعّلة',
+        'ترحيل الصناديق دون فقدان رسائل',
+        'فلترة البريد المزعج والتصيد',
       ],
       itemsEn: [
-        'KVM Cloud VPS with full root access & EGP/USD billing',
-        'Corporate email secured with SPF, DKIM & DMARC',
-        'Automated off-server daily backups & snapshots',
+        'Pre-configured SPF, DKIM & DMARC records',
+        'Zero-loss migration from existing mail hosts',
+        'Inbound spam, spoofing & malware filtering',
       ],
       href: '/services?cat=cloud',
     },
     {
-      id: 'security',
-      titleAr: 'الأمن السيبراني والـ Backup',
-      titleEn: 'Security & Backups',
-      descAr:
-        'فحص الثغرات، حماية السيرفرات من DDoS، وبناء نظام 3-2-1 Backup معزول يحمي بياناتك من الفدية.',
-      descEn:
-        'Vulnerability checks, server DDoS filtering, and isolated 3-2-1 backups to protect against ransomware.',
+      id: 'infrastructure',
+      icon: Network,
+      titleAr: 'الشبكات وغرف السيرفرات',
+      titleEn: 'Networking & Server Rooms',
+      descAr: 'تأسيس شبكات المقار والفروع وفق معايير موثّقة.',
+      descEn: 'Structured office cabling, rack buildouts and branch connectivity.',
       itemsAr: [
-        'مراجعة إعدادات الشبكة وفحص الثغرات واختبار الاختراق (Pentest)',
-        'Backup منفصل غير قابل للتعديل أو الحذف (Immutable 3-2-1)',
-        'متابعة سجلات الأمان (SIEM) والتنبيه الفوري عند أي محاولة اختراق',
+        'كابلات Cat6A وألياف ضوئية',
+        'جدران حماية Fortinet وتقسيم VLAN',
+        'ربط الفروع عبر IPsec VPN',
       ],
       itemsEn: [
-        'Network audits, vulnerability scans & penetration testing',
-        'Immutable off-site 3-2-1 backup architecture',
-        'SIEM log monitoring & incident alerting',
+        'Cat6A copper & fiber-optic cabling',
+        'Fortinet firewalls & 802.1Q VLAN isolation',
+        'Encrypted site-to-site IPsec VPN links',
       ],
-      href: '/services?cat=security',
+      href: '/services?cat=infrastructure',
     },
     {
-      id: 'software',
-      titleAr: 'أنظمة ERP والبرمجيات',
-      titleEn: 'ERP & Business Software',
-      descAr:
-        'أنظمة حسابات ومخازن مربوطة بالفاتورة الإلكترونية المصرية، ومواقع وتطبيقات عملية لإدارة شغلك.',
-      descEn:
-        'Accounting and inventory ERP linked with Egyptian ETA e-invoicing, plus custom web and mobile apps.',
+      id: 'security',
+      icon: ShieldCheck,
+      titleAr: 'الأمن السيبراني والنسخ الاحتياطي',
+      titleEn: 'Cybersecurity & 3-2-1 Backup',
+      descAr: 'حماية البيانات من الاختراق وهجمات الفدية.',
+      descEn: 'Resilient data protection against breaches and ransomware.',
       itemsAr: [
-        'إدارة الحسابات والمخازن والمبيعات وشؤون الموظفين (HR)',
-        'ربط مباشر مع الفاتورة الإلكترونية (مصلحة الضرائب ETA)',
-        'اختبار ومراجعة البرمجيات قبل الاستلام (QA / UAT)',
+        'نسخ احتياطي 3-2-1 غير قابل للتعديل',
+        'فحص الثغرات واختبار الاختراق',
+        'مراقبة السجلات والتنبيه الفوري',
       ],
       itemsEn: [
-        'General ledger, inventory, sales & payroll modules',
-        'Direct Egyptian Tax Authority (ETA) e-invoicing link',
-        'Independent software QA & acceptance testing (UAT)',
+        'Immutable off-site 3-2-1 backup architecture',
+        'Vulnerability assessments & penetration tests',
+        'Log monitoring & immediate incident alerts',
       ],
-      href: '/services?cat=software',
+      href: '/services?cat=security',
     },
   ];
 
   return (
     <section
       data-testid="home-pillars-section"
-      className="section-spacing-home bg-page-band"
+      aria-labelledby="home-pillars-title"
+      className="section-spacing-home bg-muted-band border-b border-token"
     >
       <div className="container-nuzul">
-        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-main">
-              {lang === 'ar' ? 'الخدمات' : 'Services'}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 id="home-pillars-title" className="section-title">
+              {ar ? 'أربع خدمات، وفريق واحد مسؤول' : 'Four core services, one accountable team'}
             </h2>
-            <p className="text-muted mt-2.5 text-base leading-relaxed">
-              {lang === 'ar'
-                ? 'أربع خدمات أساسية تغطي البنية التحتية لشركتك من كابل الشبكة والسيرفر رووم لحد الـ Cloud VPS ونظام الـ ERP.'
-                : 'Four core practices covering your infrastructure from office cabling and server rooms to Cloud VPS and ERP.'}
+            <p className="section-lead mt-2.5">
+              {ar
+                ? 'من السيرفر إلى صندوق البريد: نتولى التشغيل والمراقبة والحماية.'
+                : 'From server hardware to corporate inboxes: we handle operations, monitoring and protection.'}
             </p>
           </div>
 
           <Link
             to="/services"
             data-testid="home-all-services-link"
-            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-accent hover:underline shrink-0 whitespace-nowrap"
+            className="link-arrow text-sm shrink-0"
           >
-            <span>{lang === 'ar' ? 'تصفح كل الخدمات' : 'View all services'}</span>
+            <span>{ar ? 'استعرض الخدمات المؤسسية' : 'All enterprise services'}</span>
             <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Link>
-        </ScrollReveal>
+        </div>
 
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {pillars.map((pillar) => {
-            const items = lang === 'ar' ? pillar.itemsAr : pillar.itemsEn;
+            const Icon = pillar.icon;
+            const items = ar ? pillar.itemsAr : pillar.itemsEn;
             return (
-              <StaggerItem
+              <Link
                 key={pillar.id}
-                testId={`home-pillar-${pillar.id}`}
-                className="h-full"
+                to={pillar.href}
+                data-testid={`pillar-card-link-${pillar.id}`}
+                className="clean-card clean-card-hover p-6 sm:p-7 flex flex-col justify-between group"
               >
-                <Link
-                  to={pillar.href}
-                  data-testid={`pillar-card-link-${pillar.id}`}
-                  className="clean-card clean-card-hover p-6 sm:p-7 flex flex-col justify-between h-full group rounded-2xl block"
-                  aria-label={`${lang === 'ar' ? pillar.titleAr : pillar.titleEn} — ${lang === 'ar' ? 'التفاصيل' : 'Details'}`}
-                >
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-main mb-2 group-hover:text-accent transition-colors">
-                      {lang === 'ar' ? pillar.titleAr : pillar.titleEn}
-                    </h3>
-
-                    <p className="text-muted text-sm leading-relaxed mb-5">
-                      {lang === 'ar' ? pillar.descAr : pillar.descEn}
-                    </p>
-
-                    <ul className="space-y-2 mb-6 border-t border-token pt-4">
-                      {items.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-main">
-                          <Check className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                <div>
+                  <div className="w-10 h-10 rounded-lg border border-token bg-muted-band flex items-center justify-center text-accent-brand mb-4">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
 
-                  <div className="pt-3 border-t border-token flex items-center justify-between text-xs font-semibold text-accent">
-                    <span>{lang === 'ar' ? 'عرض التفاصيل' : 'Explore service'}</span>
-                    <ArrowIcon className="w-4 h-4 shrink-0 transform transition-transform rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              </StaggerItem>
+                  <h3 className="text-lg sm:text-xl font-bold text-main group-hover:text-accent transition-colors">
+                    {ar ? pillar.titleAr : pillar.titleEn}
+                  </h3>
+
+                  <p className="mt-1.5 text-sm text-muted leading-relaxed">
+                    {ar ? pillar.descAr : pillar.descEn}
+                  </p>
+
+                  <ul className="mt-5 pt-4 border-t border-token space-y-2.5">
+                    {items.map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-main">
+                        <Check className="w-4 h-4 text-accent-brand shrink-0 mt-1" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-token inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                  <span>{ar ? 'التفاصيل' : 'Details'}</span>
+                  <ArrowIcon
+                    className="w-4 h-4 shrink-0 transition-transform rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
             );
           })}
-        </StaggerGroup>
+        </div>
       </div>
     </section>
   );

@@ -20,7 +20,7 @@ export const TeamSection: React.FC = () => {
           </h2>
           <p className="text-muted text-sm md:text-base leading-relaxed">
             {lang === 'ar'
-              ? 'فريق نزول تك بيضم مهندسي شبكات، مديري سيرفرات Linux وWindows، متخصصي أمن سيبراني، ومطوري أنظمة أعمال.'
+              ? 'فريق نُزُل تِك بيضم مهندسي شبكات، مديري سيرفرات Linux وWindows، متخصصي أمن سيبراني، ومطوري أنظمة أعمال.'
               : 'Nuzul Tech combines network engineers, Linux and Windows systems administrators, security specialists, and software developers.'}
           </p>
         </div>
@@ -75,7 +75,7 @@ export const TeamSection: React.FC = () => {
               photoVariant="server-room"
               aspectRatio="wide"
               className="h-full"
-              descriptionAr="سيرفر رووم وراكات شبكات منظمة — فريق نزول تك"
+              descriptionAr="سيرفر رووم وراكات شبكات منظمة — فريق نُزُل تِك"
               descriptionEn="Structured enterprise server racks and cabling aisle — Nuzul Tech Engineering"
               captionAr="تجهيز وفحص الراكات والسيرفر رووم — القاهرة"
               captionEn="Rack commissioning & structured cabling operations — Cairo"

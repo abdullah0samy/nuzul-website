@@ -133,7 +133,7 @@ export const FloatingWhatsApp: React.FC = () => {
 
   const message =
     lang === 'ar'
-      ? 'مرحبا فريق نزول تك، أرغب في الاستفسار عن خدماتكم.'
+      ? 'مرحبا فريق نُزُل تِك، أرغب في الاستفسار عن خدماتكم.'
       : 'Hello Nuzul Tech team, I would like to inquire about your services.';
 
   const whatsappUrl = `${NUZUL_CONTACT.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
@@ -205,7 +205,7 @@ export const FloatingWhatsApp: React.FC = () => {
         </div>
         <p className="text-[11px] text-muted leading-tight">
           {lang === 'ar'
-            ? 'محادثة عبر واتساب مع فريق نزول تك'
+            ? 'محادثة عبر واتساب مع فريق نُزُل تِك'
             : 'Direct WhatsApp chat with Nuzul Tech'}
         </p>
       </div>

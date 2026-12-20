@@ -1,6 +1,6 @@
-# Nuzul Tech (نُزول تِك) — Enterprise B2B IT, Cloud & Software Platform
+# Nuzul Tech (نُزُل تِك) — Enterprise B2B IT, Cloud & Software Platform
 
-Production web application for **Nuzul Tech (نُزول تِك)** (`https://www.nuzultech.com/`), a Cairo-headquartered B2B engineering company delivering managed infrastructure, NVMe cloud & dedicated hosting, hospital/enterprise IT operations, cybersecurity, and custom software across Egypt and the GCC.
+Production web application for **Nuzul Tech (نُزُل تِك)** (`https://www.nuzultech.com/`), a Cairo-headquartered B2B engineering company delivering managed infrastructure, NVMe cloud & dedicated hosting, hospital/enterprise IT operations, cybersecurity, and custom software across Egypt and the GCC.
 
 ---
 

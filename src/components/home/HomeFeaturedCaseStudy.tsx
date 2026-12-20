@@ -1,129 +1,121 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PROJECTS } from '../../data/nuzulData';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { ArchitectureDiagram } from '../common/ArchitectureDiagram';
-import { ScrollReveal, AnimatedCounter } from '../common/MotionPrimitives';
 
 export const HomeFeaturedCaseStudy: React.FC = () => {
   const { lang } = useApp();
-  const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
-
+  const ar = lang === 'ar';
+  const ArrowIcon = ar ? ArrowLeft : ArrowRight;
   const featured = PROJECTS[0];
 
-  const documentedScopeCounters = [
+  const metrics = [
     {
       id: 'cameras',
-      value: 180,
-      suffix: '+',
-      labelAr: 'كاميرا 4K IP على الشبكة',
+      value: '180+',
+      labelAr: 'كاميرا IP بدقة 4K',
       labelEn: '4K IP cameras deployed',
     },
     {
       id: 'retention',
-      value: 90,
-      suffix: '',
-      labelAr: 'يوم تسجيل متواصل على RAID-6',
-      labelEn: 'Days RAID-6 NVR retention',
+      value: '90',
+      labelAr: 'يوماً من الأرشفة المتواصلة',
+      labelEn: 'Days continuous RAID-6 retention',
     },
     {
       id: 'mailboxes',
-      value: 200,
-      suffix: '+',
-      labelAr: 'إيميل طبي وإداري مؤمّن',
-      labelEn: 'Secured clinical mailboxes',
+      value: '200+',
+      labelAr: 'صندوق بريد مؤمَّن',
+      labelEn: 'DMARC-secured mailboxes',
     },
   ];
 
   return (
     <section
       data-testid="home-featured-case-study"
-      className="section-spacing-home bg-page-band"
+      aria-labelledby="home-case-study-title"
+      className="section-spacing-home bg-page border-b border-token"
     >
       <div className="container-nuzul">
-        <div className="glass-panel p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Start Column: Project Scope & Open Typographic Stat Row */}
-            <ScrollReveal className="lg:col-span-6 space-y-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-                <span className="font-semibold text-accent">
-                  {lang === 'ar' ? 'مشروع منفّذ' : 'Featured Deployment'}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {lang === 'ar'
-                    ? 'مستشفى تخصصي — القاهرة'
-                    : 'Private Specialized Hospital — Cairo'}
-                </span>
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl font-bold text-main leading-snug">
-                {lang === 'ar'
-                  ? 'إعادة تأسيس شبكة مستشفى تخصصي وعزل الأجهزة الطبية وكاميرات الـ CCTV'
-                  : 'Hospital Network Rebuild, Medical VLAN Isolation & 4K IP CCTV'}
-              </h2>
-
-              <p className="text-muted text-sm sm:text-base leading-relaxed">
-                {lang === 'ar'
-                  ? 'فصلنا شبكة أجهزة الأشعة والملفات الطبية عن شبكة الضيوف والإدارة بـ Fortinet Firewall وVLANs، وربطنا كاميرات المراقبة على RAID-6 بأرشفة 90 يوم مع إيميلات رسمية مؤمّنة بـ DMARC.'
-                  : 'Separated clinical imaging and patient records from guest and admin networks using Fortinet NGFW and VLANs, paired with 90-day RAID-6 NVR storage and DMARC-authenticated mail.'}
+        <div className="clean-card p-6 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <p className="eyebrow">
+                {ar
+                  ? 'دراسة حالة · مستشفى تخصصي خاص — القاهرة'
+                  : 'Case Study · Private Specialist Hospital — Cairo'}
               </p>
 
-              {/* Open Hairline-Divided Scope Figures (No nested boxed cards) */}
-              <div
+              <h2 id="home-case-study-title" className="text-2xl sm:text-3xl font-bold text-main">
+                {ar
+                  ? 'إعادة بناء البنية التحتية لمستشفى تخصصي'
+                  : 'Rebuilding IT infrastructure for a specialist hospital'}
+              </h2>
+
+              <p className="text-muted text-base leading-relaxed">
+                {ar
+                  ? 'فصل شبكة الأجهزة الطبية عن شبكات الإدارة والزوار، وتشغيل منظومة مراقبة وبريد مؤسسي مؤمَّن — دون إيقاف العيادات.'
+                  : 'Isolated clinical devices from admin and guest traffic, and deployed redundant surveillance and authenticated corporate email — without halting clinics.'}
+              </p>
+
+              <dl
                 data-testid="featured-case-scope-counters"
-                className="grid grid-cols-3 gap-4 pt-5 border-t border-token"
+                className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-token"
               >
-                {documentedScopeCounters.map((item) => (
-                  <div key={item.id}>
-                    <div className="text-2xl sm:text-3xl font-bold text-accent">
-                      <AnimatedCounter
-                        value={item.value}
-                        suffix={item.suffix}
-                        testId={`case-counter-${item.id}`}
-                      />
-                    </div>
-                    <div className="text-xs text-muted mt-1 leading-snug">
-                      {lang === 'ar' ? item.labelAr : item.labelEn}
-                    </div>
+                {metrics.map((m) => (
+                  <div key={m.id}>
+                    <dd
+                      data-testid={`case-counter-${m.id}`}
+                      className="text-2xl sm:text-3xl font-bold text-main"
+                    >
+                      <bdi className="num">{m.value}</bdi>
+                    </dd>
+                    <dt className="mt-1 text-xs sm:text-sm text-muted leading-snug">
+                      {ar ? m.labelAr : m.labelEn}
+                    </dt>
                   </div>
                 ))}
-              </div>
+              </dl>
 
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <Link
-                  to={`/case-studies/${featured.id}`}
-                  className="btn-primary px-6 py-3 min-h-[44px] text-sm whitespace-nowrap hover-lift"
-                >
-                  <span>{lang === 'ar' ? 'تفاصيل المشروع' : 'Read Case Study'}</span>
-                  <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </Link>
+              <div className="pt-2 flex flex-wrap items-center gap-6">
+                {featured && (
+                  <Link
+                    to={`/case-studies/${featured.id}`}
+                    data-testid="home-case-study-cta"
+                    className="link-arrow text-sm"
+                  >
+                    <span>{ar ? 'اقرأ دراسة الحالة' : 'Read case study'}</span>
+                    <ArrowIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                )}
                 <Link
                   to="/case-studies"
-                  className="inline-flex items-center min-h-[44px] px-2 text-sm font-semibold text-main hover-text-accent transition-colors whitespace-nowrap"
+                  className="inline-flex items-center min-h-[44px] text-sm font-medium text-muted hover-text-main transition-colors"
                 >
-                  {lang === 'ar' ? 'كل المشاريع السابقة' : 'All Case Studies'}
+                  {ar ? 'جميع الأعمال' : 'All case studies'}
                 </Link>
               </div>
-            </ScrollReveal>
+            </div>
 
-            {/* End Column: Technical Architecture Diagram */}
-            <ScrollReveal className="lg:col-span-6" delay={0.08}>
-              <div className="rounded-xl overflow-hidden border border-token bg-surface-2">
-                <ArchitectureDiagram caseId={featured.id} variant="detail" />
-                <div className="px-5 py-3 bg-surface border-t border-token flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
-                  {featured.technologies.slice(0, 4).map((tech, i) => (
-                    <React.Fragment key={i}>
-                      {i > 0 && <span aria-hidden="true">·</span>}
-                      <bdi dir="ltr" className="ltr-num font-medium text-main whitespace-nowrap">
-                        {tech}
-                      </bdi>
-                    </React.Fragment>
-                  ))}
+            <figure className="lg:col-span-5 rounded-xl bg-muted-band border border-token p-6 sm:p-8 flex flex-col justify-between h-full">
+              <blockquote className="text-base sm:text-lg text-main leading-relaxed">
+                «
+                {ar
+                  ? 'أعادوا تقسيم شبكة المستشفى وعزلوا الأجهزة الطبية، ونفّذوا التركيب خارج ساعات العمل دون تعطيل العيادات.'
+                  : 'They segmented our hospital network, isolated medical devices on dedicated VLANs, and completed the rollout off-hours without disrupting clinics.'}
+                »
+              </blockquote>
+
+              <figcaption className="mt-6 pt-5 border-t border-token">
+                <div className="text-sm font-bold text-main">
+                  {ar ? 'المدير العام' : 'General Director'}
                 </div>
-              </div>
-            </ScrollReveal>
+                <div className="text-xs text-muted mt-0.5">
+                  {ar ? 'مستشفى تخصصي خاص · القاهرة' : 'Private Specialist Hospital · Cairo'}
+                </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>

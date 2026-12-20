@@ -1,77 +1,68 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { ScrollReveal, StaggerGroup, StaggerItem } from '../common/MotionPrimitives';
 
 export const HomeHowWeWork: React.FC = () => {
   const { lang } = useApp();
+  const ar = lang === 'ar';
 
   const steps = [
     {
       num: '01',
-      titleAr: 'المعاينة وتحديد الاحتياج الفعلي',
-      titleEn: 'Site Audit & Technical Sizing',
+      titleAr: 'التقييم الفني',
+      titleEn: 'Technical Audit',
       descAr:
-        'بنفحص الشبكة أو السيرفرات الحالية، نحدد المواصفات المطلوبة فعلاً بدون تحميلك هاردوير زيادة، ونسلّمك عرض سعر فني مكتوب وواضح.',
+        'نفحص البنية الحالية ونحدد الموارد المطلوبة فعلياً، ثم نسلّمك عرضاً فنياً مكتوباً.',
       descEn:
-        'We inspect existing switches, racks, and servers, size actual workloads without overselling hardware, and issue a written scope.',
+        'We inspect your existing setup, size actual resource needs, and deliver a written technical proposal.',
     },
     {
       num: '02',
-      titleAr: 'التنفيذ والنقل خارج ساعات الشغل',
-      titleEn: 'Off-Peak Rollout & Cutover',
+      titleAr: 'الترحيل دون توقف',
+      titleEn: 'Zero-Downtime Deployment',
       descAr:
-        'بننفّذ تمديدات الشبكة أو تركيب الفايروول أو نقل قواعد البيانات في الإجازة الأسبوعية أو بعد مواعيد العمل، ومعانا خطة Rollback جاهزة.',
+        'ننفّذ النقل خارج ساعات العمل، مع خطة تراجع مُختبَرة.',
       descEn:
-        'Cabling, firewall swap, or server migration runs during off-peak windows with a tested rollback plan.',
+        'Migrations and network cutovers run outside business hours with a tested rollback plan.',
     },
     {
       num: '03',
-      titleAr: 'تسليم الصلاحيات وعقد الصيانة (SLA)',
-      titleEn: 'Full Handover & SLA Support',
+      titleAr: 'التسليم وعقد SLA',
+      titleEn: 'Full Handover & SLA',
       descAr:
-        'بتستلم كل باسووردات السيرفرات والـ Root Access ومخطط الشبكة باسم شركتك بالكامل، مع متابعة مستمرة وتحديثات أمان بعقد SLA.',
+        'تستلم جميع الصلاحيات والتوثيق باسم شركتك، مع دعم بمستويات استجابة محددة.',
       descEn:
-        'Every password and network diagram stays under your ownership, backed by ongoing monitoring and clear SLA terms.',
+        'You receive full root credentials and runbooks under your ownership, backed by clear SLA response tiers.',
     },
   ];
 
   return (
     <section
       data-testid="home-how-we-work"
-      className="section-spacing-home bg-surface-band border-y border-token"
+      aria-labelledby="home-how-title"
+      className="section-spacing-home bg-muted-band border-b border-token"
     >
       <div className="container-nuzul">
-        <ScrollReveal className="max-w-2xl mb-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-main">
-            {lang === 'ar' ? 'إزاي بننفّذ مشروعك؟' : 'How We Deliver Projects'}
+        <div className="max-w-2xl mb-10">
+          <h2 id="home-how-title" className="section-title">
+            {ar ? 'منهجية عمل واضحة من اليوم الأول' : 'A clear delivery process from day one'}
           </h2>
-          <p className="text-muted mt-2.5 text-base leading-relaxed">
-            {lang === 'ar'
-              ? 'من أول معاينة فنية لحد ما تستلم كل الصلاحيات ومخطط الشبكة جاهز للتشغيل.'
-              : 'From initial site audit to complete credential handover—clear milestones, zero surprises.'}
-          </p>
-        </ScrollReveal>
+        </div>
 
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((step) => (
-            <StaggerItem
-              key={step.num}
-              className="clean-card p-6 sm:p-7 flex flex-col justify-between"
-            >
-              <div>
-                <span dir="ltr" className="ltr-num text-xs font-bold text-accent block mb-3">
-                  {step.num}
-                </span>
-                <h3 className="text-lg font-bold text-main mb-2.5">
-                  {lang === 'ar' ? step.titleAr : step.titleEn}
-                </h3>
-                <p className="text-muted text-sm leading-relaxed">
-                  {lang === 'ar' ? step.descAr : step.descEn}
-                </p>
-              </div>
-            </StaggerItem>
+            <li key={step.num} className="clean-card p-6 sm:p-7">
+              <span className="num text-xs font-bold text-accent block mb-3">
+                {step.num}
+              </span>
+              <h3 className="text-lg font-bold text-main mb-2">
+                {ar ? step.titleAr : step.titleEn}
+              </h3>
+              <p className="text-sm text-muted leading-relaxed">
+                {ar ? step.descAr : step.descEn}
+              </p>
+            </li>
           ))}
-        </StaggerGroup>
+        </ol>
       </div>
     </section>
   );

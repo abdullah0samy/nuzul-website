@@ -334,7 +334,7 @@ export const GlobalSearchCommandPalette: React.FC = () => {
         aria-modal="true"
         aria-label={
           lang === 'ar'
-            ? 'البحث في خدمات وحلول نزول تك'
+            ? 'البحث في خدمات وحلول نُزُل تِك'
             : 'Search across Nuzul Tech'
         }
         data-testid="global-search-dialog"

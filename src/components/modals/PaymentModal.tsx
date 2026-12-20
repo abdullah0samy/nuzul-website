@@ -138,7 +138,7 @@ export const PaymentModal: React.FC = () => {
       className="fixed inset-0 z-[80] flex items-center justify-center p-4 overflow-y-auto"
       data-testid="payment-modal"
     >
-      <div onClick={handleClose} className="fixed inset-0 bg-overlay backdrop-blur-sm" />
+      <div onClick={handleClose} className="fixed inset-0 bg-overlay" />
 
       <div className="relative w-full max-w-3xl glass-panel shadow-2xl overflow-hidden z-10 my-8">
         {/* Header */}

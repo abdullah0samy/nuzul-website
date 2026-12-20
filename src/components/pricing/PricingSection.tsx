@@ -46,7 +46,6 @@ const CATEGORY_TABS: {
 const REGIONS = [
   { id: 'cai', code: 'EG-CAI', ar: 'القاهرة', en: 'Cairo' },
   { id: 'fra', code: 'EU-FRA', ar: 'فرانكفورت', en: 'Frankfurt' },
-  { id: 'ruh', code: 'SA-RUH', ar: 'الرياض', en: 'Riyadh' },
 ];
 
 export const PricingSection: React.FC = () => {
@@ -171,7 +170,7 @@ export const PricingSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Contabo-Style Category Tabs + Datacenter Region Selector */}
+        {/* Category Tabs + Datacenter Region Selector */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b border-token">
           <div
             className="flex flex-wrap items-center gap-2"
@@ -305,7 +304,7 @@ export const PricingSection: React.FC = () => {
                     {lang === 'ar' ? plan.targetAudience : plan.targetAudienceEn}
                   </p>
 
-                  {/* Contabo-Style Price Block */}
+                  {/* Plan Price Block */}
                   <div className="my-4 pb-4 border-b border-token">
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-3xl font-bold text-main">
@@ -337,7 +336,7 @@ export const PricingSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Contabo-Style Core Hardware Specs Table */}
+                  {/* Core Hardware Specs Table */}
                   <dl className="space-y-2.5 text-xs mb-3 pb-3 border-b border-token">
                     <div className="flex items-center justify-between gap-2">
                       <dt className="text-muted">CPU</dt>

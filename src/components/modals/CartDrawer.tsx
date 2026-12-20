@@ -40,7 +40,7 @@ export const CartDrawer: React.FC = () => {
       {/* Backdrop */}
       <div
         onClick={() => setIsCartOpen(false)}
-        className="fixed inset-0 bg-overlay backdrop-blur-sm"
+        className="fixed inset-0 bg-overlay"
       />
 
       {/* Frosted Glass Drawer Panel */}

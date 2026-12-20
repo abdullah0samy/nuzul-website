@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>نزول تك | شبكات الشركات، سيرفرات Cloud VPS، وأنظمة ERP في مصر</title>
-    <meta name="description" content="نزول تك في القاهرة: تجهيز الشبكات والسيرفر رووم، سيرفرات Cloud VPS على هاردات NVMe، حماية الأنظمة والـ Backup، وتطوير أنظمة ERP بعقود صيانة SLA." />
-    <meta name="keywords" content="نزول تك, Nuzul Tech, استضافة مواقع, سيرفرات Cloud VPS, تأسيس شبكات, سيرفر رووم, أمن سيبراني, أنظمة ERP, الفاتورة الإلكترونية المصرية" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="color-scheme" content="light" />
+    <title>نُزُل تِك | استضافة سحابية وبنية تحتية للشركات</title>
+    <meta name="description" content="نُزُل تِك: سيرفرات Cloud VPS على أقراص NVMe، بريد مؤسسي مُدار، ونسخ احتياطي 3-2-1 — بعقد SLA وفواتير ضريبية محلية بالجنيه أو الدولار." />
+    <meta name="keywords" content="نُزُل تِك, Nuzul Tech, سيرفرات Cloud VPS, استضافة مواقع, بريد مؤسسي, نسخ احتياطي, شبكات الشركات, أمن سيبراني" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="نزول تك | Nuzul Tech" />
-    <meta property="og:title" content="نزول تك | شبكات الشركات، سيرفرات Cloud VPS، وأنظمة ERP في مصر" />
-    <meta property="og:description" content="تأسيس شبكات الشركات والسيرفر رووم، تشغيل سيرفرات Cloud VPS على هاردات NVMe، تأمين البيانات، وتطوير أنظمة ERP بعقد SLA وفريق فني واحد." />
+    <meta property="og:site_name" content="نُزُل تِك | Nuzul Tech" />
+    <meta property="og:title" content="نُزُل تِك | استضافة سحابية وبنية تحتية للشركات" />
+    <meta property="og:description" content="سيرفرات Cloud VPS، بريد مؤسسي مُدار، ونسخ احتياطي معزول بعقد SLA واضح وفواتير محلية." />
     <meta property="og:locale" content="ar_EG" />
     <meta property="og:locale:alternate" content="en_US" />
 
@@ -20,16 +22,16 @@
     <link rel="alternate" hreflang="en" href="https://nuzultech.com/?lang=en" />
     <link rel="alternate" hreflang="x-default" href="https://nuzultech.com/" />
 
-    <!-- Typography: Alexandria (AR Display) + IBM Plex Sans Arabic (AR Body) + Plus Jakarta Sans (EN) + JetBrains Mono (Specs/Numbers) -->
+    <!-- Typography: IBM Plex Sans Arabic (AR) + Inter (EN / numerals / specs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E6B64'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%232DD4BF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
     <!-- Organization Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -37,7 +39,7 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Nuzul Tech",
-        "alternateName": "نزول تك",
+        "alternateName": "نُزُل تِك",
         "url": "https://nuzultech.com",
         "email": "info@nuzultech.com",
         "telephone": "+20-114-056-5057",
@@ -46,31 +48,18 @@
           "addressLocality": "Cairo",
           "addressCountry": "EG"
         },
-        "areaServed": ["EG"],
-        "description": "Enterprise IT Infrastructure, Structured Networking, KVM Cloud Servers, Cybersecurity & Custom ERP Solutions."
+        "areaServed": ["EG", "SA", "AE"],
+        "description": "Cloud VPS hosting, managed business email, 3-2-1 backups and enterprise IT infrastructure for businesses in Egypt and the Gulf."
       }
     </script>
 
-    <!-- No-flash theme + language initialization -->
+    <!-- No-flash language initialization (light-only theme) -->
     <script>
       (function () {
         try {
-          var savedTheme = localStorage.getItem('nuzul-theme');
-          var themeMode =
-            savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system'
-              ? savedTheme
-              : 'system';
-          var resolved =
-            themeMode === 'system'
-              ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-              : themeMode;
-          document.documentElement.setAttribute('data-theme', resolved);
-          document.documentElement.setAttribute('data-theme-mode', themeMode);
-
+          var urlLang = new URLSearchParams(window.location.search).get('lang');
           var savedLang = localStorage.getItem('nuzul-lang');
-          var lang = savedLang === 'en' ? 'en' : 'ar';
+          var lang = urlLang === 'en' || urlLang === 'ar' ? urlLang : savedLang === 'en' ? 'en' : 'ar';
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
         } catch (e) {}

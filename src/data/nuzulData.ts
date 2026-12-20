@@ -16,9 +16,9 @@ export const NUZUL_CONTACT = {
   rawPhone2: '+201011678830',
   whatsappBaseUrl: 'https://wa.me/201140565057',
   whatsappUrl:
-    'https://wa.me/201140565057?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%8F%D8%B2%D9%88%D9%84%20%D8%AA%D9%90%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%8A',
+    'https://wa.me/201140565057?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%8F%D8%B2%D9%8F%D9%84%20%D8%AA%D9%90%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%8A',
   whatsappUrl2:
-    'https://wa.me/201011678830?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%8F%D8%B2%D9%88%D9%84%20%D8%AA%D9%90%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%8A',
+    'https://wa.me/201011678830?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%86%D9%8F%D8%B2%D9%8F%D9%84%20%D8%AA%D9%90%D9%83%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%8A',
   email: 'info@nuzultech.com',
   website: 'https://www.nuzultech.com/',
   linkedin: 'https://www.linkedin.com/company/nuzultech/',
@@ -1608,7 +1608,7 @@ export const NUZUL_TESTIMONIALS: Testimonial[] = [
     text_en:
       'Nuzul Tech ran structured QA and UAT testing across our web portal, mobile apps, and built-in WebRTC calling before we signed off with the vendor, catching the critical bugs ahead of launch.',
     text_ar:
-      'فريق نزول تك عمل فحص QA واختبارات UAT كاملة لمنصة الويب وتطبيقات الموبايل وسيستم المكالمات (WebRTC) قبل ما نستلم المشروع من شركة البرمجة، وده خلانا نعالج المشاكل الحرجة قبل الإطلاق.',
+      'فريق نُزُل تِك عمل فحص QA واختبارات UAT كاملة لمنصة الويب وتطبيقات الموبايل وسيستم المكالمات (WebRTC) قبل ما نستلم المشروع من شركة البرمجة، وده خلانا نعالج المشاكل الحرجة قبل الإطلاق.',
   },
   {
     id: 'test-3',
@@ -1621,7 +1621,7 @@ export const NUZUL_TESTIMONIALS: Testimonial[] = [
     text_en:
       'Nuzul Tech deployed our hospital CCTV grid, Fortinet perimeter firewall, fiber cabling, and authenticated medical email under ongoing SLA support.',
     text_ar:
-      'نزول تك أسسوا شبكة كاميرات المراقبة وركبوا فايروول Fortinet وتمديدات الفايبر وظبطوا الإيميلات الرسمية للمستشفى مع متابعة مستمرة بعقد SLA.',
+      'نُزُل تِك أسسوا شبكة كاميرات المراقبة وركبوا فايروول Fortinet وتمديدات الفايبر وظبطوا الإيميلات الرسمية للمستشفى مع متابعة مستمرة بعقد SLA.',
   },
   {
     id: 'test-4',
@@ -1660,7 +1660,7 @@ export const NUZUL_TESTIMONIALS: Testimonial[] = [
     text_en:
       'Hosting our accounting databases on Nuzul Tech private cloud let 30 field auditors work simultaneously from client sites with encrypted access, authenticated email, and automated daily snapshots.',
     text_ar:
-      'نقل قواعد بيانات المحاسبة على سيرفرات Cloud من نزول تك خلّى 30 مراجع ومستشار يشتغلوا مع بعض من مقرات العملاء بأمان، مع إيميلات موثّقة وDaily Snapshots تلقائية.',
+      'نقل قواعد بيانات المحاسبة على سيرفرات Cloud من نُزُل تِك خلّى 30 مراجع ومستشار يشتغلوا مع بعض من مقرات العملاء بأمان، مع إيميلات موثّقة وDaily Snapshots تلقائية.',
   },
   {
     id: 'test-7',
@@ -2834,7 +2834,7 @@ export const ARTICLES: Article[] = NUZUL_BLOG_POSTS.map((post) => {
       headingEn: '3. Post-Launch Hardening & Maintenance',
       bodyAr:
         parasAr[2] ||
-        'فريق نزول تك دايماً بيوثّق كل الإعدادات (As-Built)، ويعمل اختبارات استرجاع للـ Backup بشكل دوري، مع متابعة الأنظمة بعقد SLA واضح.',
+        'فريق نُزُل تِك دايماً بيوثّق كل الإعدادات (As-Built)، ويعمل اختبارات استرجاع للـ Backup بشكل دوري، مع متابعة الأنظمة بعقد SLA واضح.',
       bodyEn:
         parasEn[2] ||
         'Nuzul Tech engineers always deliver As-Built documentation, run scheduled backup restore drills, and monitor production systems under a clear SLA.',
@@ -2852,7 +2852,7 @@ export const ARTICLES: Article[] = NUZUL_BLOG_POSTS.map((post) => {
     date: post.date,
     readTime: '5 دقائق قراءة',
     readTimeEn: '5 min read',
-    author: 'فريق المهندسين — نزول تك',
+    author: 'فريق المهندسين — نُزُل تِك',
     authorEn: 'Nuzul Tech Engineering Team',
     authorRole: 'فريق الشبكات والسيرفرات والـ Cloud',
     authorRoleEn: 'Cloud & Infrastructure Engineers',
@@ -2929,16 +2929,6 @@ export const INFRASTRUCTURE_LOCATIONS = [
     regionCode: 'EU-FRA',
     role: 'مركز بيانات أوروبي رئيسي ممتاز للمواقع والأنظمة اللي بتخدم مستخدمين في الشرق الأوسط وأوروبا.',
     roleEn: 'Central European peering hub suited for regional workloads serving EMEA.',
-  },
-  {
-    id: 'dc-riyadh',
-    city: 'الرياض',
-    cityEn: 'Riyadh',
-    country: 'المملكة العربية السعودية',
-    countryEn: 'Saudi Arabia',
-    regionCode: 'SA-RUH',
-    role: 'استضافة إقليمية سريعة لفروع الشركات والعملاء في السعودية والخليج.',
-    roleEn: 'Regional deployment option for companies serving clients and branches across the GCC.',
   },
   {
     id: 'dc-amsterdam',

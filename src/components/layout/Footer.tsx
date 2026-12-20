@@ -1,167 +1,95 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
-import { Mail, Phone, MapPin } from 'lucide-react';
 import { NuzulLogo } from '../common/NuzulLogo';
-import { PaymentBadges } from '../common/PaymentBadges';
 import { NUZUL_CONTACT } from '../../data/nuzulData';
+
+const PAYMENT_METHODS = [
+  { id: 'instapay', ar: 'InstaPay', en: 'InstaPay' },
+  { id: 'vodafone', ar: 'Vodafone Cash', en: 'Vodafone Cash' },
+  { id: 'fawry', ar: 'Fawry', en: 'Fawry' },
+  { id: 'cards', ar: 'Visa / Mastercard', en: 'Visa / Mastercard' },
+  { id: 'bank', ar: 'تحويل بنكي', en: 'Bank transfer' },
+];
 
 export const Footer: React.FC = () => {
   const { lang } = useApp();
+  const ar = lang === 'ar';
+
+  const links = [
+    { to: '/hosting', ar: 'الاستضافة والسيرفرات', en: 'Hosting & Servers' },
+    { to: '/services', ar: 'الخدمات المؤسسية', en: 'Enterprise Services' },
+    { to: '/pricing', ar: 'الأسعار', en: 'Pricing' },
+    { to: '/case-studies', ar: 'أعمالنا', en: 'Case Studies' },
+    { to: '/blog', ar: 'المدونة', en: 'Blog' },
+    { to: '/about', ar: 'عن الشركة', en: 'About' },
+    { to: '/contact', ar: 'تواصل معنا', en: 'Contact' },
+  ];
 
   return (
-    <footer className="relative z-10 bg-navy text-on-navy border-t border-navy">
-      <div className="container-nuzul py-16">
-        {/* Strictly 4 Short Columns */}
-        <div
-          data-testid="footer-columns-grid"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-navy"
-        >
-          {/* Column 1: Brand & Positioning */}
-          <div className="lg:col-span-4 space-y-4">
+    <footer className="bg-muted-band border-t border-token" data-testid="site-footer">
+      <div className="container-nuzul py-12">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 pb-8 border-b border-token">
+          <div className="max-w-sm space-y-3">
             <Link
               to="/"
               data-testid="footer-logo-link"
-              className="inline-block rounded-lg"
-              aria-label={lang === 'ar' ? 'نزول تك - الصفحة الرئيسية' : 'Nuzul Tech - Home'}
+              className="inline-flex rounded-lg"
+              aria-label={ar ? 'نُزُل تِك — الرئيسية' : 'Nuzul Tech — Home'}
             >
-              <NuzulLogo size={32} variant="dark" />
+              <NuzulLogo size={26} variant="light" />
             </Link>
-            <p className="text-on-navy-muted text-sm leading-relaxed max-w-sm">
-              {lang === 'ar'
-                ? 'فريق فني في القاهرة لتأسيس شبكات الشركات والسيرفر رووم، تشغيل سيرفرات Cloud VPS، تأمين البيانات، وتطوير أنظمة ERP بعقود صيانة SLA واضحة.'
-                : 'Cairo-based IT infrastructure team building office networks, KVM Cloud VPS servers, security & backups, and ERP software under clear SLAs.'}
+            <p className="text-sm text-muted leading-relaxed">
+              {ar
+                ? 'استضافة سحابية وبنية تحتية للشركات في مصر والخليج.'
+                : 'Cloud hosting and IT infrastructure for businesses in Egypt and the Gulf.'}
             </p>
           </div>
 
-          {/* Column 2: Primary Pages */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-sm font-bold text-on-navy">
-              {lang === 'ar' ? 'الموقع' : 'Site'}
-            </h3>
-            <ul className="space-y-2.5 text-sm text-on-navy-muted">
-              <li>
-                <Link to="/about" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'عن نزول تك' : 'About Nuzul Tech'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'الخدمات' : 'Services'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/hosting" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'السيرفرات والاستضافة' : 'Hosting & VPS'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/pricing" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'الأسعار والباقات' : 'Pricing & Packages'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/case-studies" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'سابقة الأعمال' : 'Case Studies'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'المدونة والشروحات' : 'Tech Blog'}
-                </Link>
-              </li>
+          <nav aria-label={ar ? 'روابط' : 'Footer links'}>
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="inline-flex items-center min-h-[44px] text-muted hover-text-main transition-colors">
+                    {ar ? l.ar : l.en}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          {/* Column 3: Solution Pillars */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-sm font-bold text-on-navy">
-              {lang === 'ar' ? 'الخدمات' : 'Services'}
-            </h3>
-            <ul className="space-y-2.5 text-sm text-on-navy-muted">
-              <li>
-                <Link to="/services?cat=infrastructure" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'الشبكات والسيرفر رووم' : 'Networks & Server Rooms'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/services?cat=cloud" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'سيرفرات Cloud VPS والاستضافة' : 'Cloud VPS & Hosting'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/services?cat=security" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'الأمن السيبراني والـ Backup' : 'Cybersecurity & Backup'}
-                </Link>
-              </li>
-              <li>
-                <Link to="/services?cat=software" className="hover-text-on-navy transition-colors">
-                  {lang === 'ar' ? 'أنظمة ERP والبرمجيات' : 'ERP & Software'}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Direct Contact */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-sm font-bold text-on-navy">
-              {lang === 'ar' ? 'التواصل' : 'Contact'}
-            </h3>
-            <ul className="space-y-3 text-sm text-on-navy-muted">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-navy-accent shrink-0 mt-1" />
-                <span>{lang === 'ar' ? NUZUL_CONTACT.locationAr : NUZUL_CONTACT.locationEn}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-navy-accent shrink-0" />
-                <a
-                  href={`tel:${NUZUL_CONTACT.rawPhone1}`}
-                  dir="ltr"
-                  className="ltr-num hover-text-on-navy transition-colors"
-                >
-                  {NUZUL_CONTACT.phone1}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-navy-accent shrink-0" />
-                <a
-                  href={`mailto:${NUZUL_CONTACT.email}`}
-                  dir="ltr"
-                  className="ltr-num hover-text-on-navy transition-colors"
-                >
-                  {NUZUL_CONTACT.email}
-                </a>
-              </li>
-            </ul>
-          </div>
+          </nav>
         </div>
 
-        {/* Payment Badges Row (Footer Only — Rendered Once Across Site) */}
         <div
           data-testid="footer-payment-badges"
-          className="py-8 border-b border-navy flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+          className="py-6 border-b border-token flex flex-col md:flex-row md:items-center gap-3"
         >
-          <span className="text-xs text-on-navy-muted font-medium">
-            {lang === 'ar' ? 'طرق الدفع:' : 'Payment methods:'}
+          <span className="text-xs font-semibold text-muted shrink-0">
+            {ar ? 'طرق الدفع' : 'Payment methods'}
           </span>
-          <PaymentBadges variant="footer" />
+          <ul className="flex flex-wrap gap-2" aria-label={ar ? 'طرق الدفع' : 'Payment methods'}>
+            {PAYMENT_METHODS.map((m) => (
+              <li
+                key={m.id}
+                className="px-2.5 py-1 rounded-md border border-token bg-surface text-xs font-medium text-main"
+              >
+                {ar ? m.ar : m.en}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-navy-muted">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
           <p>
-            © <span className="ltr-num">{new Date().getFullYear()}</span>{' '}
-            {lang === 'ar'
-              ? 'نزول تك لتقنية المعلومات. جميع الحقوق محفوظة.'
-              : 'Nuzul Tech IT Solutions. All rights reserved.'}
+            © <span className="num">{new Date().getFullYear()}</span>{' '}
+            {ar ? 'نُزُل تِك. جميع الحقوق محفوظة.' : 'Nuzul Tech. All rights reserved.'}
           </p>
-          <div className="flex items-center gap-6">
-            <Link to="/pricing" className="hover-text-on-navy transition-colors">
-              {lang === 'ar' ? 'خطط الأسعار' : 'Pricing Plans'}
-            </Link>
-            <Link to="/contact" className="hover-text-on-navy transition-colors">
-              {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
-            </Link>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a href={`mailto:${NUZUL_CONTACT.email}`} className="num hover-text-main transition-colors">
+              {NUZUL_CONTACT.email}
+            </a>
+            <a href={`tel:${NUZUL_CONTACT.rawPhone1}`} className="num hover-text-main transition-colors">
+              {NUZUL_CONTACT.phone1}
+            </a>
           </div>
         </div>
       </div>

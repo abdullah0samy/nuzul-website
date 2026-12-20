@@ -26,9 +26,9 @@ export const NuzulLogo: React.FC<NuzulLogoProps> = ({
 
   const isDarkSurface = effectiveVariant === 'dark';
   const primaryWordClass = isDarkSurface ? 'text-[var(--navy-text)]' : 'text-[var(--text)]';
-  const accentWordClass = isDarkSurface ? 'text-[var(--logo-arrow-on-dark)]' : 'text-[var(--accent)]';
+  const accentWordClass = isDarkSurface ? 'text-[var(--logo-arrow-on-dark)]' : 'text-[var(--accent-brand)]';
   const cloudStroke = isDarkSurface ? 'var(--logo-cloud-on-dark)' : 'var(--logo-cloud)';
-  const arrowStroke = isDarkSurface ? 'var(--logo-arrow-on-dark)' : 'var(--accent)';
+  const arrowStroke = isDarkSurface ? 'var(--logo-arrow-on-dark)' : 'var(--accent-brand)';
 
   return (
     <div
@@ -64,8 +64,8 @@ export const NuzulLogo: React.FC<NuzulLogoProps> = ({
       <span className="text-lg sm:text-[1.2rem] font-bold tracking-tight leading-none whitespace-nowrap">
         {lang === 'ar' ? (
           <>
-            <span className={primaryWordClass}>نزول</span>{' '}
-            <span className={accentWordClass}>تك</span>
+            <span className={primaryWordClass}>نُزُل</span>{' '}
+            <span className={accentWordClass}>تِك</span>
           </>
         ) : (
           <bdi dir="ltr" className="ltr-num">
